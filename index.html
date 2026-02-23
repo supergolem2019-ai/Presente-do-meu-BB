@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natan ❤️ Nicoly - Supreme</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:black;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+#intro{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:3em;
+  font-weight:800;
+  letter-spacing:5px;
+  animation:fadeOut 4s forwards;
+}
+@keyframes fadeOut{
+  0%{opacity:1;}
+  80%{opacity:1;}
+  100%{opacity:0;visibility:hidden;}
+}
+
+#login{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:#000;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+input{
+  padding:12px;
+  border-radius:20px;
+  border:none;
+  text-align:center;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff4e9b,#ff007f);
+  color:white;
+  cursor:pointer;
+  margin-top:10px;
+  font-weight:bold;
+}
+
+#conteudo{
+  display:none;
+  padding-top:40px;
+}
+
+h1{
+  font-size:2.5em;
+  background:linear-gradient(45deg,#ff4e9b,#ffd700,#ff4e9b);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:glow 3s infinite alternate;
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 10px #ff4e9b;}
+  to{text-shadow:0 0 30px #ffd700;}
+}
+
+.counter{ margin:20px; }
+
+.gallery{
+  display:flex;
+  overflow-x:auto;
+  gap:15px;
+  padding:20px;
+}
+
+.gallery img{
+  width:150px;
+  height:210px;
+  object-fit:cover;
+  border-radius:20px;
+  transition:.5s;
+}
+
+.gallery img:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 25px gold;
+}
+
+.heart{
+  position:fixed;
+  font-size:20px;
+  animation:explode 1s forwards;
+}
+
+@keyframes explode{
+  from{transform:scale(1);opacity:1;}
+  to{transform:scale(3);opacity:0;}
+}
+
+@keyframes fall{
+  to{ transform:translateY(110vh); opacity:0;}
+}
+
+.secret{
+  display:none;
+  font-size:1.5em;
+  color:gold;
+  margin-top:20px;
+  animation:glow 1s infinite alternate;
+}
+
+iframe{ display:none; }
+
+@media(max-width:600px){
+  h1{font-size:1.8em;}
+  .gallery img{
+    width:120px;
+    height:170px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="intro">N & N</div>
+
+<div id="login">
+  <h2>Digite nossa senha 💖</h2>
+  <input type="password" id="senha" placeholder="Senha">
+  <button onclick="checkLogin()">Entrar</button>
+</div>
+
+<div id="conteudo">
+  <h1>Natan ❤️ Nicoly</h1>
+  <p>Desde 23/02/2024 às 00:00</p>
+  <div class="counter" id="counter"></div>
+
+  <input type="file" id="photoInput" accept="image/*" multiple>
+  <div class="gallery" id="gallery"></div>
+
+  <button onclick="showLove()">Clique aqui 💖</button>
+
+  <div class="secret" id="secretMsg">
+    💍 Nicoly... você aceita viver pra sempre comigo? ❤️
+  </div>
+</div>
+
+<iframe id="music" 
+src="https://www.youtube.com/embed/fQv-5OuLODE?loop=1&playlist=fQv-5OuLODE">
+</iframe>
+
+<script>
+
+setTimeout(()=>{
+  document.getElementById("intro").remove();
+  document.getElementById("login").style.display="flex";
+},4000);
+
+const senhaCorreta = "natanenicoly";
+
+function checkLogin(){
+  if(document.getElementById("senha").value === senhaCorreta){
+    document.getElementById("login").style.display="none";
+    document.getElementById("conteudo").style.display="block";
+    document.getElementById("music").src += "&autoplay=1";
+  } else {
+    alert("Senha incorreta 💔");
+  }
+}
+
+const startDate = new Date("2024-02-23T00:00:00");
+
+function updateCounter(){
+  const now = new Date();
+  const diff = now - startDate;
+  const days = Math.floor(diff/(1000*60*60*24));
+  const hours = Math.floor((diff/(1000*60*60))%24);
+  const minutes = Math.floor((diff/(1000*60))%60);
+  const seconds = Math.floor((diff/1000)%60);
+
+  document.getElementById("counter").innerHTML =
+  `${days} dias ${hours}h ${minutes}m ${seconds}s juntos ❤️`;
+}
+
+setInterval(updateCounter,1000);
+updateCounter();
+
+document.getElementById("photoInput").addEventListener("change", function(e){
+  const gallery=document.getElementById("gallery");
+  gallery.innerHTML="";
+  Array.from(e.target.files).forEach(file=>{
+    const reader=new FileReader();
+    reader.onload=function(ev){
+      const img=document.createElement("img");
+      img.src=ev.target.result;
+      gallery.appendChild(img);
+    }
+    reader.readAsDataURL(file);
+  });
+});
+
+document.addEventListener("click", function(e){
+  const heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="❤️";
+  heart.style.left=e.clientX+"px";
+  heart.style.top=e.clientY+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),1000);
+});
+
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.innerHTML="💖";
+  heart.style.position="fixed";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.top="-20px";
+  heart.style.fontSize="20px";
+  heart.style.animation="fall 4s linear forwards";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),4000);
+},800);
+
+function showLove(){
+  document.getElementById("secretMsg").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
